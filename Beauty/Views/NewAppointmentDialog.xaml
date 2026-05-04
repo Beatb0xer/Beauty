@@ -1,0 +1,89 @@
+<Window x:Class="Beauty.Views.NewAppointmentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новая запись" Height="400" Width="500"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="ToolWindow"
+        Background="#F5F5F5"
+        Loaded="Window_Loaded">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Client Selection -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Клиент:" VerticalAlignment="Center" FontWeight="Bold"/>
+        <ComboBox x:Name="ClientComboBox" Grid.Row="0" Grid.Column="1" Padding="10" Margin="0,0,0,10" 
+                  SelectedValuePath="Id" DisplayMemberPath="FullName">
+        </ComboBox>
+
+        <!-- Master Selection -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Мастер:" VerticalAlignment="Center" FontWeight="Bold"/>
+        <ComboBox x:Name="MasterComboBox" Grid.Row="1" Grid.Column="1" Padding="10" Margin="0,0,0,10"
+                  SelectedValuePath="Id" DisplayMemberPath="FullName">
+        </ComboBox>
+
+        <!-- Service Selection -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Услуга:" VerticalAlignment="Center" FontWeight="Bold"/>
+        <ComboBox x:Name="ServiceComboBox" Grid.Row="2" Grid.Column="1" Padding="10" Margin="0,0,0,10"
+                  SelectedValuePath="Id" DisplayMemberPath="Name">
+        </ComboBox>
+
+        <!-- Date Selection -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата:" VerticalAlignment="Center" FontWeight="Bold"/>
+        <DatePicker x:Name="DatePicker" Grid.Row="3" Grid.Column="1" Padding="10" Margin="0,0,0,10"/>
+
+        <!-- Time Selection -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Время:" VerticalAlignment="Center" FontWeight="Bold"/>
+        <ComboBox x:Name="TimeComboBox" Grid.Row="4" Grid.Column="1" Padding="10" Margin="0,0,0,10">
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">09:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">09:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">10:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">10:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">11:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">11:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">12:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">12:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">14:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">14:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">15:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">15:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">16:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">16:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">17:00</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">17:30</System:String>
+            <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">18:00</System:String>
+        </ComboBox>
+
+        <!-- Duration Info -->
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Длительность:" VerticalAlignment="Center" FontWeight="Bold"/>
+        <TextBlock Grid.Row="5" Grid.Column="1" Padding="10" Foreground="#34495E">
+            <Run Text="60 минут"/>
+        </TextBlock>
+
+        <!-- Price Info -->
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Стоимость:" VerticalAlignment="Center" FontWeight="Bold"/>
+        <TextBlock Grid.Row="6" Grid.Column="1" Padding="10" Foreground="#27AE60" FontWeight="Bold">
+            <Run Text="1 500 ₽"/>
+        </TextBlock>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal" 
+                    Margin="0,20,0,0" HorizontalAlignment="Right">
+            <Button Content="Создать" Padding="15,8" Margin="0,0,10,0" Background="#27AE60" Foreground="White" Click="OnCreateClick" Width="100"/>
+            <Button Content="Отмена" Padding="15,8" Background="#E74C3C" Foreground="White" Click="OnCancelClick" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>

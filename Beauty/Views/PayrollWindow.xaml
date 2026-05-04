@@ -1,0 +1,75 @@
+<Window x:Class="Beauty.Views.PayrollWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление зарплатой" Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20">
+            <TextBlock Text="Управление зарплатой мастеров" 
+                       Foreground="White" 
+                       FontSize="18" 
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Statistics -->
+        <Border Grid.Row="1" Margin="20,20,20,0" Background="White" CornerRadius="5" Padding="15" BorderThickness="1" BorderBrush="#BDC3C7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Всего к выплате:" Foreground="#7F8C8D" FontSize="12"/>
+                    <TextBlock x:Name="TotalSalaryTextBlock" Text="0 ₽" FontSize="18" FontWeight="Bold" Foreground="#E74C3C" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                    <TextBlock Text="Общий доход:" Foreground="#7F8C8D" FontSize="12"/>
+                    <TextBlock x:Name="TotalRevenueTextBlock" Text="0 ₽" FontSize="18" FontWeight="Bold" Foreground="#27AE60" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="20,0,0,0">
+                    <TextBlock Text="Мастеров:" Foreground="#7F8C8D" FontSize="12"/>
+                    <TextBlock x:Name="TotalMastersTextBlock" Text="0" FontSize="18" FontWeight="Bold" Foreground="#3498DB" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Toolbar -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="20" Background="White">
+            <TextBlock Text="Месяц:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,10,0"/>
+            <DatePicker x:Name="PayrollDatePicker" Padding="10,5" Width="150" Margin="0,0,10,0"/>
+            <Button Content="📊 Рассчитать зарплату" Padding="10,5" Margin="0,0,10,0" Background="#27AE60" Foreground="White" 
+                    Click="OnCalculatePayrollClick"/>
+            <Button Content="💳 Выплатить выбранному" Padding="10,5" Margin="0,0,10,0" Background="#3498DB" Foreground="White" 
+                    Click="OnPayoutClick"/>
+            <Button Content="📋 История платежей" Padding="10,5" Margin="0,0,10,0" Background="#9B59B6" Foreground="White" 
+                    Click="OnHistoryClick"/>
+            <Button Content="🔄 Обновить" Padding="10,5" Margin="10,0,0,0" Background="#95A5A6" Foreground="White" Click="OnRefreshClick"/>
+        </StackPanel>
+
+        <!-- Data Grid -->
+        <DataGrid x:Name="PayrollDataGrid" Grid.Row="3" Margin="20,0,20,20" AutoGenerateColumns="False" GridLinesVisibility="All">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ФИ мастера" Width="200" Binding="{Binding MasterName}"/>
+                <DataGridTextColumn Header="Завершено записей" Width="150" Binding="{Binding CompletedAppointments}"/>
+                <DataGridTextColumn Header="Общий доход (₽)" Width="150" Binding="{Binding TotalRevenue, StringFormat='N2'}"/>
+                <DataGridTextColumn Header="Зарплата (30%) (₽)" Width="150" Binding="{Binding Salary, StringFormat='N2'}"/>
+                <DataGridTextColumn Header="Статус выплаты" Width="150" Binding="{Binding PaymentStatus}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

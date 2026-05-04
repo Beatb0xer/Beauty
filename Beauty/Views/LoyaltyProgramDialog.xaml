@@ -1,0 +1,74 @@
+<Window x:Class="Beauty.Views.LoyaltyProgramDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Программа лояльности" Height="700" Width="1100"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20">
+            <TextBlock Text="Программа лояльности" 
+                       Foreground="White" 
+                       FontSize="18" 
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Statistics -->
+        <Border Grid.Row="1" Margin="20" Background="White" CornerRadius="5" Padding="15" BorderThickness="1" BorderBrush="#BDC3C7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Всего баллов в системе:" Foreground="#7F8C8D" FontSize="12"/>
+                    <TextBlock x:Name="TotalPointsTextBlock" Text="0" FontSize="20" FontWeight="Bold" Foreground="#27AE60" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                    <TextBlock Text="Средние баллы на клиента:" Foreground="#7F8C8D" FontSize="12"/>
+                    <TextBlock x:Name="AveragePointsTextBlock" Text="0" FontSize="20" FontWeight="Bold" Foreground="#3498DB" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="20,0,0,0">
+                    <TextBlock Text="Активных клиентов:" Foreground="#7F8C8D" FontSize="12"/>
+                    <TextBlock x:Name="TotalClientsTextBlock" Text="0" FontSize="20" FontWeight="Bold" Foreground="#9B59B6" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Toolbar -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="20,0,20,20" Background="White">
+            <Button Content="➕ Начислить баллы" Padding="10,5" Margin="0,0,10,0" Background="#27AE60" Foreground="White" Click="OnAddPointsClick"/>
+            <Button Content="💳 Обменять баллы" Padding="10,5" Margin="0,0,10,0" Background="#3498DB" Foreground="White" Click="OnRedeemPointsClick"/>
+            <Button Content="🔄 Обновить" Padding="10,5" Background="#95A5A6" Foreground="White" Click="OnRefreshClick"/>
+        </StackPanel>
+
+        <!-- Loyalty Data Grid -->
+        <DataGrid Grid.Row="3" Margin="20,0,20,20" AutoGenerateColumns="False" GridLinesVisibility="All" x:Name="LoyaltyDataGrid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Клиент" Width="200" Binding="{Binding ClientName}"/>
+                <DataGridTextColumn Header="Баллы лояльности" Width="150" Binding="{Binding LoyaltyPoints}"/>
+                <DataGridTextColumn Header="Визитов" Width="100" Binding="{Binding VisitCount}"/>
+                <DataGridTextColumn Header="Сумма расходов" Width="150" Binding="{Binding TotalSpent, StringFormat='N2'}"/>
+                <DataGridTextColumn Header="Эквивалент (₽)" Width="150" Binding="{Binding PointsPercentage, StringFormat='N2'}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,20,20">
+            <Button Content="Закрыть" Padding="15,8" Background="#95A5A6" Foreground="White" Click="OnCloseClick" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>

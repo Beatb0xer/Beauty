@@ -1,0 +1,51 @@
+<Window x:Class="Beauty.Views.MastersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление мастерами" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20">
+            <TextBlock Text="Управление мастерами" 
+                       Foreground="White" 
+                       FontSize="18" 
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Toolbar -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20" Background="White">
+            <Button Content="➕ Добавить мастера" Padding="10,5" Margin="0,0,10,0" Background="#27AE60" Foreground="White" 
+                    Click="OnAddMasterClick"/>
+            <Button Content="✏️ Редактировать" Padding="10,5" Margin="0,0,10,0" Background="#3498DB" Foreground="White" 
+                    Click="OnEditClick"/>
+            <Button Content="❌ Удалить" Padding="10,5" Margin="0,0,10,0" Background="#E74C3C" Foreground="White" 
+                    Click="OnDeleteClick"/>
+            <Button Content="📊 Производительность" Padding="10,5" Margin="0,0,10,0" Background="#8E44AD" Foreground="White" 
+                    Click="OnProductivityClick"/>
+            <Separator Width="1" Margin="0,0,10,0" Background="#BDC3C7"/>
+            <TextBox x:Name="SearchTextBox" Padding="10,5" Width="200" Margin="0,0,10,0" Text="Поиск..."/>
+            <Button Content="🔍 Найти" Padding="10,5" Background="#95A5A6" Foreground="White" Click="OnSearchClick"/>
+            <Button Content="🔄 Обновить" Padding="10,5" Margin="10,0,0,0" Background="#95A5A6" Foreground="White" Click="OnRefreshClick"/>
+        </StackPanel>
+
+        <!-- Data Grid -->
+        <DataGrid x:Name="MastersDataGrid" Grid.Row="2" Margin="20" AutoGenerateColumns="False" GridLinesVisibility="All">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Width="50" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="ФИ" Width="200" Binding="{Binding FullName}"/>
+                <DataGridTextColumn Header="Телефон" Width="150" Binding="{Binding PhoneNumber}"/>
+                <DataGridTextColumn Header="Email" Width="150" Binding="{Binding Email}"/>
+                <DataGridTextColumn Header="Специализация" Width="200" Binding="{Binding Specialization}"/>
+                <DataGridTextColumn Header="Статус" Width="100" Binding="{Binding IsActive}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

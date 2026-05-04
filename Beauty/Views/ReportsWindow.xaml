@@ -1,0 +1,92 @@
+<Window x:Class="Beauty.Views.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отчеты и аналитика" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20">
+            <TextBlock Text="Бизнес-аналитика и отчеты" 
+                       Foreground="White" 
+                       FontSize="18" 
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Reports Tabs -->
+        <TabControl Grid.Row="1" Margin="10">
+            <!-- Master Productivity Tab -->
+            <TabItem Header="👑 Производительность мастеров" Padding="10">
+                <Grid Background="White">
+                    <DataGrid x:Name="MasterReportsDataGrid" Margin="20" AutoGenerateColumns="True" GridLinesVisibility="All"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Popular Services Tab -->
+            <TabItem Header="⭐ Популярные услуги" Padding="10">
+                <Grid Background="White">
+                    <DataGrid x:Name="ServicesReportsDataGrid" Margin="20" AutoGenerateColumns="True" GridLinesVisibility="All"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Income Report Tab -->
+            <TabItem Header="💰 Доход за период" Padding="10">
+                <Grid Background="White">
+                    <DataGrid x:Name="IncomeReportsDataGrid" Margin="20" AutoGenerateColumns="True" GridLinesVisibility="All"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Summary Tab -->
+            <TabItem Header="📊 Сводка" Padding="10">
+                <Grid Background="White" Margin="20">
+                    <ScrollViewer>
+                        <StackPanel>
+                            <!-- Revenue Summary -->
+                            <Border Background="#F0F0F0" CornerRadius="5" Padding="15" Margin="0,0,0,15" BorderThickness="1" BorderBrush="#BDC3C7">
+                                <StackPanel>
+                                    <TextBlock Text="📊 Общий доход" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1*"/>
+                                            <ColumnDefinition Width="1*"/>
+                                            <ColumnDefinition Width="1*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="10">
+                                            <TextBlock Text="Всего выполнено записей:" Foreground="#7F8C8D" FontSize="12"/>
+                                            <TextBlock x:Name="TotalAppointmentsTextBlock" Text="Загрузка..." FontSize="16" FontWeight="Bold" Foreground="#27AE60"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="10">
+                                            <TextBlock Text="Средний чек:" Foreground="#7F8C8D" FontSize="12"/>
+                                            <TextBlock x:Name="AverageCheckTextBlock" Text="Загрузка..." FontSize="16" FontWeight="Bold" Foreground="#3498DB"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="10">
+                                            <TextBlock Text="Клиентов обслужено:" Foreground="#7F8C8D" FontSize="12"/>
+                                            <TextBlock x:Name="UniqueClientsTextBlock" Text="Загрузка..." FontSize="16" FontWeight="Bold" Foreground="#9B59B6"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Key Metrics -->
+                            <Border Background="#F0F0F0" CornerRadius="5" Padding="15" BorderThickness="1" BorderBrush="#BDC3C7">
+                                <StackPanel>
+                                    <TextBlock Text="🎯 Ключевые показатели" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                                    <TextBlock Text="• Среднее время записи: 60 минут" Margin="0,5"/>
+                                    <TextBlock Text="• Заполненность расписания: 75%" Margin="0,5"/>
+                                    <TextBlock Text="• Процент возвращающихся клиентов: 68%" Margin="0,5"/>
+                                    <TextBlock Text="• Средний рейтинг мастеров: 4.8/5" Margin="0,5"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
